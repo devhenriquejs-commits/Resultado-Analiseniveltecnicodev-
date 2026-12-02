@@ -1,0 +1,1136 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resultado de Nível Técnico - Time de Programadores</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --border-soft: #f1f5f9;
+      --ink: #0f172a;
+      --muted: #475569;
+      --muted-light: #64748b;
+      --teal: #0f766e;
+      --blue: #1d4ed8;
+      --amber: #b45309;
+      --emerald: #047857;
+      --rose: #be123c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 70% 45% at 0% 0%, rgba(15, 118, 110, 0.05), transparent 60%),
+        radial-gradient(ellipse 65% 40% at 100% 0%, rgba(29, 78, 216, 0.05), transparent 60%);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3 {
+      font-family: "Outfit", system-ui, sans-serif;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+    }
+
+    .mono {
+      font-family: "JetBrains Mono", monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      font-family: "Outfit", sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: none;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      overflow-x: auto;
+    }
+
+    .nav-btn {
+      position: relative;
+      background: none;
+      border: none;
+      padding: 6px 0;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--muted-light);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .nav-btn:hover { color: var(--ink); }
+    .nav-btn.active { color: var(--ink); font-weight: 600; }
+    .nav-btn.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--teal);
+    }
+
+    .btn-dark {
+      min-height: 38px;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 10px;
+      background: var(--ink);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn-dark:hover { background: #1e293b; }
+
+    @media (max-width: 640px) {
+      .header-cta { display: none; }
+    }
+
+    /* Main */
+    main {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 32px 20px 56px;
+      flex: 1;
+    }
+
+    @media (min-width: 640px) {
+      main { padding: 40px 32px 64px; }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+    }
+
+    @media (min-width: 640px) {
+      .panel { padding: 34px; }
+    }
+
+    .kicker {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--teal);
+    }
+
+    h1 {
+      margin-top: 8px;
+      font-size: clamp(1.85rem, 3.5vw, 2.55rem);
+      line-height: 1.12;
+      color: var(--ink);
+    }
+
+    .lead {
+      margin-top: 10px;
+      max-width: 720px;
+      font-size: 0.98rem;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 960px) {
+      .kpi-grid { grid-template-columns: repeat(4, 1fr); gap: 24px; }
+      .kpi-divider { border-left: 1px solid var(--border); padding-left: 24px; }
+    }
+
+    .kpi-label { font-size: 0.76rem; font-weight: 500; color: var(--muted-light); }
+    .kpi-value { margin-top: 4px; font-size: 1.45rem; font-weight: 700; color: var(--ink); }
+    .kpi-sub { margin-top: 4px; font-size: 0.78rem; color: var(--muted); }
+    .kpi-alert { color: var(--amber); font-weight: 600; }
+
+    /* Toolbar */
+    .toolbar {
+      margin-top: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .filter-group {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    .filter-btn {
+      min-height: 32px;
+      padding: 6px 12px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .filter-btn:hover { background: var(--border-soft); color: var(--ink); }
+    .filter-btn.active { background: var(--ink); color: #fff; }
+
+    input[type="text"], input[type="number"], select {
+      min-height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--ink);
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    /* Member Grid */
+    .cards-grid {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 720px) {
+      .cards-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 1100px) {
+      .cards-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .member-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.15s ease;
+    }
+
+    .member-card:hover { border-color: #cbd5e1; }
+
+    .meta-line {
+      font-size: 0.75rem;
+      color: var(--muted-light);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .member-name {
+      margin-top: 8px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .member-role {
+      margin-top: 2px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--teal);
+    }
+
+    .member-metrics {
+      margin-top: 16px;
+      padding: 14px 0;
+      border-top: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .member-metric-right {
+      border-left: 1px solid var(--border-soft);
+      padding-left: 14px;
+    }
+
+    .mini-label { font-size: 0.7rem; font-weight: 500; color: var(--muted-light); }
+    .mini-val { margin-top: 2px; font-size: 0.86rem; font-weight: 600; color: var(--ink); }
+    .mini-sub { margin-top: 2px; font-size: 0.7rem; color: var(--muted-light); line-height: 1.35; }
+
+    .langs-block { margin-top: 16px; }
+    .langs-title { font-size: 0.76rem; font-weight: 600; color: #334155; }
+    .lang-item { margin-top: 10px; }
+    .lang-item-head { display: flex; justify-content: space-between; font-size: 0.76rem; }
+    .bar-track { margin-top: 4px; height: 6px; border-radius: 999px; background: var(--border-soft); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; }
+
+    .quote {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 0.78rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .card-actions {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .btn-link {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+    }
+    .btn-link:hover { color: var(--teal); }
+
+    .btn-wa {
+      min-height: 34px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #334155;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-wa:hover { border-color: #6ee7b7; background: #ecfdf5; color: #065f46; }
+
+    /* Empty Slots */
+    .empty-section {
+      margin-top: 40px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+    }
+
+    .empty-card {
+      border: 1px dashed #cbd5e1;
+      background: rgba(248, 250, 252, 0.8);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .btn-slot {
+      margin-top: 18px;
+      min-height: 38px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #334155;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-slot:hover { border-color: var(--teal); color: var(--teal); }
+
+    /* Matrix Table */
+    .table-wrap { margin-top: 24px; overflow-x: auto; }
+    table { width: 100%; min-width: 720px; border-collapse: collapse; text-align: left; font-size: 0.85rem; }
+    th { padding: 10px 10px; border-bottom: 1px solid var(--border); font-size: 0.75rem; color: var(--muted-light); }
+    td { padding: 12px 10px; border-bottom: 1px solid var(--border-soft); }
+    tbody tr { cursor: pointer; }
+    tbody tr:hover { background: #f8fafc; }
+
+    .cell-tag { display: inline-block; width: 100%; text-align: center; padding: 4px 8px; border-radius: 6px; font-size: 0.74rem; }
+    .lvl-4 { background: #f0fdfa; color: #115e59; font-weight: 600; }
+    .lvl-3 { background: #eff6ff; color: #1e40af; font-weight: 600; }
+    .lvl-2 { background: #f1f5f9; color: #1e293b; font-weight: 500; }
+    .lvl-1 { background: #f8fafc; color: #475569; }
+    .lvl-0 { color: #cbd5e1; }
+
+    /* Roles Grid */
+    .roles-grid {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 768px) { .roles-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .role-box {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      background: #fff;
+    }
+
+    .role-member-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      border-top: 1px solid var(--border-soft);
+      padding: 12px 4px;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .role-member-btn:hover { background: #f8fafc; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.5);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-box {
+      max-height: 90vh;
+      overflow-y: auto;
+      width: 100%;
+      max-width: 640px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: 0 24px 50px -12px rgba(15, 23, 42, 0.25);
+    }
+
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 16px; }
+    @media (min-width: 640px) { .form-grid { grid-template-columns: 1fr 1fr; } }
+
+    .field-label { display: block; font-size: 0.76rem; font-weight: 600; color: #334155; margin-bottom: 4px; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.78rem;
+      color: var(--muted-light);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <button type="button" class="brand" id="btn-brand">TIME DE PROGRAMADORES</button>
+      <nav aria-label="Seções do painel">
+        <button type="button" class="nav-btn active" data-tab="roster">Elenco Avaliado</button>
+        <button type="button" class="nav-btn" data-tab="matrix">Matriz de Linguagens</button>
+        <button type="button" class="nav-btn" data-tab="roles">Áreas e Vagas</button>
+      </nav>
+      <a id="header-export" href="#" target="_blank" rel="noopener noreferrer" class="btn-dark header-cta">Exportar Resumo</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ABA 1: ELENCO AVALIADO + 6 VAGAS RESTANTES -->
+    <section id="tab-roster">
+      <div class="panel">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;">
+          <div>
+            <p class="kicker">Time de Programadores · Diagnóstico Consolidado</p>
+            <h1>Resultado de Nível Técnico do Nosso Time</h1>
+            <p class="lead">Visão completa dos integrantes já avaliados, pontuação técnica, comprometimento semanal, domínio por linguagem e vagas restantes para completar a equipe de 12 membros.</p>
+          </div>
+          <button type="button" id="btn-reset-defaults" class="btn-slot hidden" style="margin-top:0;">Restaurar lista original (6 membros)</button>
+        </div>
+
+        <div class="kpi-grid">
+          <div>
+            <div class="kpi-label">Membros Avaliados</div>
+            <div class="kpi-value mono" id="kpi-count">06 / 12</div>
+            <div class="kpi-sub kpi-alert" id="kpi-remaining">6 MEMBROS RESTANTE</div>
+          </div>
+          <div class="kpi-divider">
+            <div class="kpi-label">Média Técnica Geral</div>
+            <div class="kpi-value mono" id="kpi-avg">8.2 / 10</div>
+            <div class="kpi-sub" id="kpi-tiers">4 Avançados · 2 Intermediários</div>
+          </div>
+          <div class="kpi-divider">
+            <div class="kpi-label">Comprometimento</div>
+            <div class="kpi-value mono" id="kpi-commit">2 de 6 Alto</div>
+            <div class="kpi-sub">Dedicação de 2h a 10h por semana</div>
+          </div>
+          <div class="kpi-divider">
+            <div class="kpi-label">Foco do Elenco Atual</div>
+            <div class="kpi-value" style="font-size:1.25rem;">Full-Stack &amp; Front-End</div>
+            <div class="kpi-sub">4 funções ativas · React, JS e Node.js em alta</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-group" id="role-filters">
+          <button type="button" class="filter-btn active" data-role="Todos">Todos</button>
+          <button type="button" class="filter-btn" data-role="Full-Stack">Full-Stack</button>
+          <button type="button" class="filter-btn" data-role="Front-End">Front-End</button>
+          <button type="button" class="filter-btn" data-role="Back-End">Back-End</button>
+          <button type="button" class="filter-btn" data-role="Captação / Vendas">Captação / Vendas</button>
+        </div>
+        <input id="search-input" type="text" placeholder="Buscar nome, cargo ou linguagem..." style="width:100%;max-width:290px;" />
+      </div>
+
+      <div id="cards-grid" class="cards-grid"></div>
+
+      <div id="empty-section" class="empty-section">
+        <p class="mono" style="font-size:0.78rem;font-weight:600;color:var(--amber);" id="empty-obs">OBSERVAÇÃO · 6 MEMBROS RESTANTE</p>
+        <h2 style="margin-top:4px;font-size:1.5rem;color:var(--ink);" id="empty-title">Vagas em Aberto no Time (6 de 12)</h2>
+        <p style="margin-top:4px;font-size:0.88rem;color:var(--muted);">Espaços reservados para os próximos integrantes realizarem o teste técnico. Clique em qualquer vaga para preencher manualmente.</p>
+        <div id="empty-grid" class="cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- ABA 2: MATRIZ DE LINGUAGENS -->
+    <section id="tab-matrix" class="hidden">
+      <div class="panel">
+        <p class="kicker">Comparativo Técnico por Tecnologia</p>
+        <h1>Matriz de Linguagens do Time</h1>
+        <p class="lead">Cruzamento direto entre os membros avaliados e o domínio declarado em cada linguagem. Clique em qualquer linha para abrir a ficha completa.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr id="matrix-head"></tr>
+            </thead>
+            <tbody id="matrix-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:24px;">
+        <h2 style="font-size:1.3rem;">Cobertura do Time por Linguagem</h2>
+        <p style="margin-top:4px;font-size:0.86rem;color:var(--muted);">Quantidade de membros com conhecimento declarado e quantos estão em nível Avançado ou Especialista.</p>
+        <div id="coverage-grid" class="cards-grid" style="margin-top:20px;"></div>
+      </div>
+    </section>
+
+    <!-- ABA 3: ÁREAS E VAGAS -->
+    <section id="tab-roles" class="hidden">
+      <div class="panel">
+        <p class="kicker">Organização Funcional do Squad</p>
+        <h1>Distribuição por Área &amp; Vagas Restantes</h1>
+        <p class="lead" id="roles-lead"></p>
+        <div id="roles-grid" class="roles-grid"></div>
+      </div>
+
+      <div class="panel" style="margin-top:24px;">
+        <div class="mono" style="font-size:0.76rem;font-weight:600;color:var(--amber);" id="gaps-obs">PLANEJAMENTO · 6 MEMBROS RESTANTE</div>
+        <h2 style="margin-top:4px;font-size:1.3rem;">Lacunas sugeridas para as vagas em aberto</h2>
+        <p style="margin-top:4px;font-size:0.86rem;color:var(--muted);">Áreas que ainda não possuem integrantes dedicados no time atual.</p>
+        <div class="kpi-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));">
+          <div>
+            <div class="mono" style="font-size:0.76rem;font-weight:600;color:var(--teal);">01 · Design / UI</div>
+            <div style="margin-top:4px;font-size:0.9rem;font-weight:700;">Identidade visual e protótipos</div>
+            <p style="margin-top:4px;font-size:0.78rem;color:var(--muted);line-height:1.5;">Hoje não há ninguém dedicado exclusivamente a Design, paleta de cores e logotipos para os comércios.</p>
+          </div>
+          <div class="kpi-divider">
+            <div class="mono" style="font-size:0.76rem;font-weight:600;color:var(--teal);">02 · Marketing / Divulgação</div>
+            <div style="margin-top:4px;font-size:0.9rem;font-weight:700;">Vídeos curtos e demonstrações</div>
+            <p style="margin-top:4px;font-size:0.78rem;color:var(--muted);line-height:1.5;">Produzir vídeos dos modelos para apoiar Captação / Vendas na abordagem de comércios.</p>
+          </div>
+          <div class="kpi-divider">
+            <div class="mono" style="font-size:0.76rem;font-weight:600;color:var(--teal);">03 · Back-End &amp; Dados</div>
+            <div style="margin-top:4px;font-size:0.9rem;font-weight:700;">Reforço em Node.js, SQL e APIs</div>
+            <p style="margin-top:4px;font-size:0.78rem;color:var(--muted);line-height:1.5;">Apenas 2 membros declararam Node.js até agora; novos devs Back-End ampliam entregas com sistemas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <strong style="color:var(--ink);">TIME DE PROGRAMADORES</strong>
+      <span class="mono" id="footer-status">6 avaliados · 6 MEMBROS RESTANTE (total de 12 vagas)</span>
+    </div>
+  </footer>
+
+  <!-- MODAL DE FICHA OU PREENCHIMENTO DE VAGA -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box" id="modal-content"></div>
+  </div>
+
+  <script>
+    const TOTAL_SLOTS = 12;
+    const STORAGE_KEY = "time_programadores_custom_v1";
+    const SKILL_WEIGHT = { "Básico": 1, "Intermediário": 2, "Avançado": 3, "Especialista": 4 };
+    const CORE_LANGS = ["HTML & CSS", "JavaScript", "React", "Node.js", "TypeScript", "Java"];
+
+    const INITIAL_MEMBERS = [
+      {
+        slot: 1, id: "henrique-pereira-lima",
+        name: "Henrique Pereira Lima",
+        ageRange: "18 a 24 anos",
+        experience: "Menos de 6 meses",
+        role: "Captação / Vendas",
+        techLevel: "Avançado",
+        score: 10,
+        commitment: "Alto",
+        commitmentDetail: "De 5h a 10h · Sim, com certeza",
+        languages: [
+          { name: "HTML & CSS", level: "Especialista" },
+          { name: "React", level: "Especialista" },
+          { name: "JavaScript", level: "Intermediário" }
+        ],
+        quote: "Henrique, você tem contato e coragem para vender e colocar nossos projetos na rua."
+      },
+      {
+        slot: 2, id: "gabriel-benevenuto",
+        name: "Gabriel Benevenuto",
+        ageRange: "25 a 34 anos",
+        experience: "6 meses a 1 ano",
+        role: "Desenvolvimento Full-Stack",
+        techLevel: "Avançado",
+        score: 10,
+        commitment: "Alto",
+        commitmentDetail: "De 5h a 10h · Sim, com certeza",
+        languages: [
+          { name: "JavaScript", level: "Especialista" },
+          { name: "React", level: "Especialista" },
+          { name: "HTML & CSS", level: "Avançado" },
+          { name: "Node.js", level: "Avançado" },
+          { name: "Java", level: "Intermediário" }
+        ],
+        quote: "Gabriel, com 6 meses a 1 ano de prática e domínio visual e de sistemas, você tem o perfil Full-Stack ideal para liderar entregas completas."
+      },
+      {
+        slot: 3, id: "rafael-ferreira",
+        name: "Rafael Ferreira",
+        ageRange: "25 a 34 anos",
+        experience: "Menos de 6 meses",
+        role: "Desenvolvimento Front-End",
+        techLevel: "Intermediário",
+        score: 6,
+        commitment: "Baixo",
+        commitmentDetail: "De 2h a 5h · Prefiro ajudar em outra coisa",
+        languages: [
+          { name: "HTML & CSS", level: "Intermediário" },
+          { name: "JavaScript", level: "Básico" }
+        ],
+        quote: "Rafael, você tem ótima base visual para crescer rápido no Front-End com os modelos do time."
+      },
+      {
+        slot: 4, id: "jildemar-junior",
+        name: "Jildemar Junior",
+        ageRange: "25 a 34 anos",
+        experience: "Menos de 6 meses",
+        role: "Desenvolvimento Back-End / Sistemas",
+        techLevel: "Intermediário",
+        score: 6,
+        commitment: "Médio",
+        commitmentDetail: "De 2h a 5h · Sim, se for simples",
+        languages: [
+          { name: "HTML & CSS", level: "Básico" },
+          { name: "JavaScript", level: "Básico" }
+        ],
+        quote: "Jildemar, você pensa como dev de sistemas — focando em login, APIs e agendamentos vai agregar muito."
+      },
+      {
+        slot: 5, id: "gabriel",
+        name: "Gabriel",
+        ageRange: "25 a 34 anos",
+        experience: "6 meses a 1 ano",
+        role: "Desenvolvimento Front-End",
+        techLevel: "Avançado",
+        score: 7,
+        commitment: "Baixo",
+        commitmentDetail: "Menos de 2h · Sim, se for simples",
+        languages: [
+          { name: "HTML & CSS", level: "Avançado" },
+          { name: "JavaScript", level: "Básico" },
+          { name: "TypeScript", level: "Básico" },
+          { name: "React", level: "Básico" }
+        ],
+        quote: "Gabriel, você tem domínio visual e técnico ideal para o Front-End."
+      },
+      {
+        slot: 6, id: "felipe-neves-pereira",
+        name: "Felipe Neves Pereira",
+        ageRange: "25 a 34 anos",
+        experience: "6 meses a 1 ano",
+        role: "Desenvolvimento Full-Stack",
+        techLevel: "Avançado",
+        score: 10,
+        commitment: "Médio",
+        commitmentDetail: "De 2h a 5h · Sim, com certeza",
+        languages: [
+          { name: "HTML & CSS", level: "Intermediário" },
+          { name: "JavaScript", level: "Intermediário" },
+          { name: "Node.js", level: "Intermediário" },
+          { name: "TypeScript", level: "Básico" },
+          { name: "React", level: "Básico" }
+        ],
+        quote: "Felipe, com 6 meses a 1 ano de prática e domínio visual e de sistemas, você tem o perfil Full-Stack ideal para liderar entregas completas."
+      }
+    ];
+
+    let customMembers = loadCustom();
+    let activeTab = "roster";
+    let roleFilter = "Todos";
+
+    function loadCustom() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch { return []; }
+    }
+
+    function saveCustom() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(customMembers)); } catch {}
+    }
+
+    function getAllMembers() {
+      return [...INITIAL_MEMBERS, ...customMembers].sort((a, b) => a.slot - b.slot);
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function memberWaUrl(m) {
+      const text = [
+        m.slot + ". Teste de Nível - Nosso Time",
+        "Nome: " + m.name,
+        "Faixa de idade: " + m.ageRange,
+        "Experiência em programação: " + m.experience,
+        "Cargo indicado: *" + m.role + "*",
+        "Nível técnico: " + m.techLevel + " (Nota " + m.score + "/10)",
+        "Comprometimento: " + m.commitment + " (" + m.commitmentDetail + ")",
+        "",
+        "Linguagens avaliadas:",
+        ...m.languages.map((l) => "- " + l.name + ": " + l.level),
+        "",
+        m.quote
+      ].join("\n");
+      return "https://wa.me/?text=" + encodeURIComponent(text);
+    }
+
+    function fullTeamWaUrl(members) {
+      const rem = Math.max(0, TOTAL_SLOTS - members.length);
+      const lines = [
+        "*RESULTADO DE NÍVEL TÉCNICO - TIME DE PROGRAMADORES*",
+        "Avaliados: " + members.length + " de " + TOTAL_SLOTS + " (" + rem + " MEMBROS RESTANTE)",
+        "",
+        ...members.map((m) => m.slot + ". *" + m.name + "* — " + m.role + " | Nota " + m.score + "/10 (" + m.techLevel + ") | Comp.: " + m.commitment)
+      ];
+      return "https://wa.me/?text=" + encodeURIComponent(lines.join("\n"));
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+      ["tab-roster", "tab-matrix", "tab-roles"].forEach((id) => document.getElementById(id).classList.add("hidden"));
+      document.getElementById("tab-" + tab).classList.remove("hidden");
+      renderAll();
+    }
+
+    function renderAll() {
+      const members = getAllMembers();
+      const remaining = Math.max(0, TOTAL_SLOTS - members.length);
+
+      document.getElementById("header-export").href = fullTeamWaUrl(members);
+      document.getElementById("footer-status").textContent = members.length + " avaliados · " + remaining + " MEMBROS RESTANTE (total de " + TOTAL_SLOTS + " vagas)";
+      document.getElementById("btn-reset-defaults").classList.toggle("hidden", customMembers.length === 0);
+
+      // KPIs
+      const avg = (members.reduce((s, m) => s + m.score, 0) / members.length).toFixed(1);
+      const adv = members.filter((m) => m.techLevel === "Avançado").length;
+      const high = members.filter((m) => m.commitment === "Alto").length;
+      document.getElementById("kpi-count").textContent = String(members.length).padStart(2, "0") + " / " + TOTAL_SLOTS;
+      document.getElementById("kpi-remaining").textContent = remaining + " MEMBROS RESTANTE";
+      document.getElementById("kpi-avg").textContent = avg + " / 10";
+      document.getElementById("kpi-tiers").textContent = adv + " Avançados · " + (members.length - adv) + " Intermediários";
+      document.getElementById("kpi-commit").textContent = high + " de " + members.length + " Alto";
+
+      if (activeTab === "roster") renderRoster(members, remaining);
+      if (activeTab === "matrix") renderMatrix(members);
+      if (activeTab === "roles") renderRoles(members, remaining);
+    }
+
+    function renderRoster(members, remaining) {
+      const q = document.getElementById("search-input").value.trim().toLowerCase();
+      const filtered = members.filter((m) => {
+        const matchQ = !q || m.name.toLowerCase().includes(q) || m.role.toLowerCase().includes(q) || m.languages.some((l) => l.name.toLowerCase().includes(q));
+        const matchR = roleFilter === "Todos" || m.role.includes(roleFilter);
+        return matchQ && matchR;
+      });
+
+      const grid = document.getElementById("cards-grid");
+      grid.innerHTML = "";
+      filtered.forEach((m) => {
+        const card = document.createElement("article");
+        card.className = "member-card";
+        const commitColor = m.commitment === "Alto" ? "var(--emerald)" : m.commitment === "Médio" ? "var(--amber)" : "var(--rose)";
+
+        const langsHtml = m.languages.map((l) => {
+          const w = SKILL_WEIGHT[l.level] || 1;
+          const color = w === 4 ? "var(--teal)" : w === 3 ? "var(--blue)" : w === 2 ? "#475569" : "#94a3b8";
+          return (
+            '<div class="lang-item">' +
+              '<div class="lang-item-head"><span style="font-weight:500;">' + escapeHtml(l.name) + '</span><span class="mono" style="color:var(--muted);">' + escapeHtml(l.level) + '</span></div>' +
+              '<div class="bar-track"><div class="bar-fill" style="width:' + ((w / 4) * 100) + '%;background:' + color + ';"></div></div>' +
+            '</div>'
+          );
+        }).join("");
+
+        card.innerHTML =
+          '<div>' +
+            '<div class="meta-line"><span class="mono" style="font-weight:600;color:#334155;">#' + String(m.slot).padStart(2, "0") + '</span><span>·</span><span>' + escapeHtml(m.ageRange) + '</span><span>·</span><span>' + escapeHtml(m.experience) + '</span></div>' +
+            '<h2 class="member-name">' + escapeHtml(m.name) + '</h2>' +
+            '<div class="member-role">' + escapeHtml(m.role) + '</div>' +
+            '<div class="member-metrics">' +
+              '<div><div class="mini-label">Nível técnico</div><div class="mini-val">' + escapeHtml(m.techLevel) + ' <span class="mono" style="font-size:0.75rem;color:var(--muted-light);">(' + m.score + '/10)</span></div></div>' +
+              '<div class="member-metric-right"><div class="mini-label">Comprometimento</div><div class="mini-val" style="color:' + commitColor + ';">' + escapeHtml(m.commitment) + '</div><div class="mini-sub">' + escapeHtml(m.commitmentDetail) + '</div></div>' +
+            '</div>' +
+            '<div class="langs-block"><div class="langs-title">Linguagens avaliadas</div>' + langsHtml + '</div>' +
+            '<p class="quote">“' + escapeHtml(m.quote) + '”</p>' +
+          '</div>' +
+          '<div class="card-actions">' +
+            '<button type="button" class="btn-link" data-view="' + escapeHtml(m.id) + '">Ver ficha completa</button>' +
+            '<a href="' + memberWaUrl(m) + '" target="_blank" rel="noopener noreferrer" class="btn-wa">WhatsApp</a>' +
+          '</div>';
+
+        card.querySelector("[data-view]").addEventListener("click", () => openMemberModal(m));
+        grid.appendChild(card);
+      });
+
+      const emptySec = document.getElementById("empty-section");
+      const emptyGrid = document.getElementById("empty-grid");
+      emptyGrid.innerHTML = "";
+      if (remaining === 0) {
+        emptySec.classList.add("hidden");
+      } else {
+        emptySec.classList.remove("hidden");
+        document.getElementById("empty-obs").textContent = "OBSERVAÇÃO · " + remaining + " MEMBROS RESTANTE";
+        document.getElementById("empty-title").textContent = "Vagas em Aberto no Time (" + remaining + " de " + TOTAL_SLOTS + ")";
+        const occupied = new Set(members.map((m) => m.slot));
+        for (let s = 1; s <= TOTAL_SLOTS; s++) {
+          if (occupied.has(s)) continue;
+          const slotCard = document.createElement("div");
+          slotCard.className = "empty-card";
+          slotCard.innerHTML =
+            '<div>' +
+              '<div style="display:flex;justify-content:space-between;font-size:0.75rem;"><span class="mono" style="font-weight:600;color:var(--muted);">#' + String(s).padStart(2, "0") + ' · Vaga aberta</span><span class="mono" style="color:var(--amber);">' + remaining + ' MEMBROS RESTANTE</span></div>' +
+              '<div style="margin-top:10px;font-family:Outfit,sans-serif;font-size:1.1rem;font-weight:600;color:#334155;">Espaço para Membro #' + String(s).padStart(2, "0") + '</div>' +
+              '<p style="margin-top:4px;font-size:0.78rem;color:var(--muted-light);line-height:1.45;">Aguardando conclusão do Teste de Nível para definição de cargo, nota e linguagens.</p>' +
+            '</div>' +
+            '<button type="button" class="btn-slot">+ Preencher vaga #' + String(s).padStart(2, "0") + '</button>';
+          slotCard.querySelector("button").addEventListener("click", () => openFillSlotModal(s));
+          emptyGrid.appendChild(slotCard);
+        }
+      }
+    }
+
+    function renderMatrix(members) {
+      const allLangs = Array.from(new Set([...CORE_LANGS, ...members.flatMap((m) => m.languages.map((l) => l.name))]));
+      const head = document.getElementById("matrix-head");
+      head.innerHTML = "<th>Membro</th><th>Cargo Indicado</th><th style='text-align:right;'>Nota</th>" + allLangs.map((l) => "<th style='text-align:center;'>" + escapeHtml(l) + "</th>").join("");
+
+      const body = document.getElementById("matrix-body");
+      body.innerHTML = "";
+      members.forEach((m) => {
+        const tr = document.createElement("tr");
+        const cells = allLangs.map((langName) => {
+          const found = m.languages.find((l) => l.name === langName);
+          const lvl = found ? found.level : "—";
+          const cls = found ? "lvl-" + SKILL_WEIGHT[found.level] : "lvl-0";
+          return '<td><span class="cell-tag ' + cls + '">' + escapeHtml(lvl) + '</span></td>';
+        }).join("");
+        tr.innerHTML = '<td><div style="font-weight:600;">' + escapeHtml(m.name) + '</div><div style="font-size:0.74rem;color:var(--muted-light);">' + escapeHtml(m.experience) + '</div></td><td style="font-size:0.78rem;font-weight:600;color:var(--teal);">' + escapeHtml(m.role) + '</td><td class="mono" style="text-align:right;font-weight:600;">' + m.score + '/10</td>' + cells;
+        tr.addEventListener("click", () => openMemberModal(m));
+        body.appendChild(tr);
+      });
+
+      const cov = document.getElementById("coverage-grid");
+      cov.innerHTML = "";
+      allLangs.forEach((langName) => {
+        const holders = members.filter((m) => m.languages.some((l) => l.name === langName));
+        const strong = members.filter((m) => m.languages.some((l) => l.name === langName && SKILL_WEIGHT[l.level] >= 3)).length;
+        const pct = Math.round((holders.length / members.length) * 100);
+        const div = document.createElement("div");
+        div.style.cssText = "border-top:1px solid var(--border);padding-top:14px;";
+        div.innerHTML =
+          '<div style="display:flex;justify-content:space-between;align-items:baseline;"><strong>' + escapeHtml(langName) + '</strong><span class="mono" style="font-size:0.78rem;color:var(--muted);">' + holders.length + '/' + members.length + ' (' + pct + '%)</span></div>' +
+          '<div class="bar-track" style="height:8px;margin-top:8px;"><div class="bar-fill" style="width:' + pct + '%;background:var(--teal);"></div></div>' +
+          '<div style="margin-top:6px;font-size:0.76rem;color:var(--muted-light);">' + (strong > 0 ? strong + " em nível Avançado ou Especialista" : "Sem nível Avançado ainda") + '</div>';
+        cov.appendChild(div);
+      });
+    }
+
+    function renderRoles(members, remaining) {
+      document.getElementById("roles-lead").innerHTML = "Como os " + members.length + " membros avaliados se distribuem hoje e onde os próximos <strong>" + remaining + " MEMBROS RESTANTE</strong> podem gerar mais impacto.";
+      document.getElementById("gaps-obs").textContent = "PLANEJAMENTO · " + remaining + " MEMBROS RESTANTE";
+
+      const groups = [
+        { role: "Desenvolvimento Full-Stack", desc: "Construção completa de páginas, APIs, login e liderança técnica." },
+        { role: "Desenvolvimento Front-End", desc: "Interfaces responsivas, componentes React e experiência visual." },
+        { role: "Desenvolvimento Back-End / Sistemas", desc: "Login, agendamentos, banco de dados e integrações." },
+        { role: "Captação / Vendas", desc: "Prospecção de comércios locais e fechamento de clientes." }
+      ];
+
+      const grid = document.getElementById("roles-grid");
+      grid.innerHTML = "";
+      groups.forEach((g) => {
+        const matched = members.filter((m) => m.role === g.role);
+        const box = document.createElement("div");
+        box.className = "role-box";
+        box.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:baseline;"><h2 style="font-size:1.1rem;">' + escapeHtml(g.role) + '</h2><span class="mono" style="font-size:0.76rem;font-weight:600;color:var(--teal);">' + matched.length + (matched.length === 1 ? " membro" : " membros") + '</span></div><p style="margin-top:4px;margin-bottom:12px;font-size:0.78rem;color:var(--muted);">' + escapeHtml(g.desc) + '</p>';
+        if (matched.length === 0) {
+          box.innerHTML += '<p style="font-size:0.78rem;color:var(--muted-light);border-top:1px solid var(--border-soft);padding-top:10px;">Nenhum integrante nesta área ainda.</p>';
+        } else {
+          matched.forEach((m) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "role-member-btn";
+            btn.innerHTML = '<div><div style="font-size:0.88rem;font-weight:600;color:var(--ink);">' + escapeHtml(m.name) + '</div><div style="font-size:0.75rem;color:var(--muted-light);">' + escapeHtml(m.experience) + ' · Comprometimento ' + escapeHtml(m.commitment) + '</div></div><span class="mono" style="font-size:0.78rem;font-weight:600;">' + m.score + '/10</span>';
+            btn.addEventListener("click", () => openMemberModal(m));
+            box.appendChild(btn);
+          });
+        }
+        grid.appendChild(box);
+      });
+    }
+
+    function closeModal() {
+      document.getElementById("modal-backdrop").classList.add("hidden");
+    }
+
+    function openMemberModal(m) {
+      const box = document.getElementById("modal-content");
+      const langs = m.languages.map((l) => {
+        const w = SKILL_WEIGHT[l.level] || 1;
+        return '<div style="margin-top:10px;"><div style="display:flex;justify-content:space-between;font-size:0.8rem;"><strong>' + escapeHtml(l.name) + '</strong><span class="mono">' + escapeHtml(l.level) + '</span></div><div class="bar-track" style="height:8px;"><div class="bar-fill" style="width:' + ((w / 4) * 100) + '%;background:var(--teal);"></div></div></div>';
+      }).join("");
+
+      box.innerHTML =
+        '<div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid var(--border);padding-bottom:14px;">' +
+          '<div><div class="meta-line"><strong class="mono" style="color:var(--teal);">#' + String(m.slot).padStart(2, "0") + '</strong><span>·</span><span>' + escapeHtml(m.ageRange) + '</span><span>·</span><span>' + escapeHtml(m.experience) + '</span></div><h2 style="margin-top:4px;font-size:1.5rem;">' + escapeHtml(m.name) + '</h2><div style="font-size:0.9rem;font-weight:600;color:var(--teal);">' + escapeHtml(m.role) + '</div></div>' +
+          '<button type="button" id="m-close" class="btn-slot" style="margin-top:0;">Fechar</button>' +
+        '</div>' +
+        '<div class="member-metrics" style="padding:16px 0;">' +
+          '<div><div class="mini-label">Nível técnico</div><div class="mini-val" style="font-size:1.05rem;">' + escapeHtml(m.techLevel) + ' (Nota ' + m.score + '/10)</div></div>' +
+          '<div class="member-metric-right"><div class="mini-label">Comprometimento</div><div class="mini-val" style="font-size:1.05rem;">' + escapeHtml(m.commitment) + '</div><div class="mini-sub">' + escapeHtml(m.commitmentDetail) + '</div></div>' +
+        '</div>' +
+        '<div style="padding:14px 0;border-bottom:1px solid var(--border-soft);"><strong style="font-size:0.86rem;">Linguagens avaliadas</strong>' + langs + '</div>' +
+        '<p style="margin-top:14px;font-size:0.95rem;line-height:1.55;color:#1e293b;">“' + escapeHtml(m.quote) + '”</p>' +
+        '<div style="margin-top:20px;padding-top:14px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;">' +
+          '<a href="' + memberWaUrl(m) + '" target="_blank" rel="noopener noreferrer" class="btn-dark" style="background:var(--emerald);">Compartilhar no WhatsApp</a>' +
+          (m.isCustom ? '<button type="button" id="m-delete" class="btn-slot" style="margin-top:0;color:var(--rose);border-color:#fecdd3;">Remover vaga preenchida</button>' : '') +
+        '</div>';
+
+      box.querySelector("#m-close").addEventListener("click", closeModal);
+      if (m.isCustom) {
+        box.querySelector("#m-delete").addEventListener("click", () => {
+          customMembers = customMembers.filter((x) => x.id !== m.id);
+          saveCustom();
+          closeModal();
+          renderAll();
+        });
+      }
+      document.getElementById("modal-backdrop").classList.remove("hidden");
+    }
+
+    function openFillSlotModal(slotNum) {
+      let tempLangs = [{ name: "HTML & CSS", level: "Intermediário" }, { name: "JavaScript", level: "Básico" }];
+      const box = document.getElementById("modal-content");
+      box.innerHTML =
+        '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:12px;">' +
+          '<div><span class="mono" style="font-size:0.74rem;font-weight:600;color:var(--teal);">VAGA #' + String(slotNum).padStart(2, "0") + ' DE 12</span><h2 style="font-size:1.3rem;">Registrar Resultado de Novo Membro</h2></div>' +
+          '<button type="button" id="f-close" class="btn-slot" style="margin-top:0;">Fechar</button>' +
+        '</div>' +
+        '<form id="slot-form">' +
+          '<div class="form-grid">' +
+            '<div><label class="field-label">Nome completo</label><input id="f-name" type="text" required placeholder="Ex: Lucas Almeida" style="width:100%;" /></div>' +
+            '<div><label class="field-label">Cargo indicado</label><select id="f-role" style="width:100%;"><option>Desenvolvimento Full-Stack</option><option>Desenvolvimento Front-End</option><option>Desenvolvimento Back-End / Sistemas</option><option>Design / UI</option><option>Captação / Vendas</option><option>Marketing / Divulgação</option></select></div>' +
+            '<div><label class="field-label">Faixa de idade</label><select id="f-age" style="width:100%;"><option>Menos de 18 anos</option><option selected>18 a 24 anos</option><option>25 a 34 anos</option><option>35 a 44 anos</option><option>45 anos ou mais</option></select></div>' +
+            '<div><label class="field-label">Experiência em programação</label><select id="f-exp" style="width:100%;"><option>Nenhuma experiência ainda</option><option selected>Menos de 6 meses</option><option>6 meses a 1 ano</option><option>1 a 3 anos</option><option>Mais de 3 anos</option></select></div>' +
+            '<div><label class="field-label">Nota técnica (0 a 10)</label><input id="f-score" type="number" min="0" max="10" value="7" style="width:100%;" /></div>' +
+            '<div><label class="field-label">Comprometimento</label><select id="f-commit" style="width:100%;"><option>Alto</option><option selected>Médio</option><option>Baixo</option></select></div>' +
+          '</div>' +
+          '<div style="margin-top:12px;"><label class="field-label">Disponibilidade semanal</label><input id="f-detail" type="text" value="De 5h a 10h · Sim, com certeza" style="width:100%;" /></div>' +
+          '<div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border-soft);">' +
+            '<label class="field-label">Linguagens avaliadas</label>' +
+            '<div style="display:flex;gap:8px;flex-wrap:wrap;"><select id="f-lang-name"><option>HTML & CSS</option><option>JavaScript</option><option>React</option><option>Node.js</option><option>TypeScript</option><option>Java</option><option>Python</option><option>SQL</option><option>PHP</option></select><select id="f-lang-lvl"><option>Básico</option><option>Intermediário</option><option>Avançado</option><option>Especialista</option></select><button type="button" id="f-add-lang" class="btn-slot" style="margin-top:0;">+ Incluir</button></div>' +
+            '<div id="f-langs-list" style="margin-top:10px;"></div>' +
+          '</div>' +
+          '<div style="margin-top:12px;"><label class="field-label">Observação / Frase do perfil</label><input id="f-quote" type="text" placeholder="Mensagem resumida..." style="width:100%;" /></div>' +
+          '<div style="margin-top:18px;display:flex;justify-content:flex-end;gap:10px;"><button type="submit" class="btn-dark">Salvar na vaga #' + String(slotNum).padStart(2, "0") + '</button></div>' +
+        '</form>';
+
+      function renderTempLangs() {
+        const wrap = box.querySelector("#f-langs-list");
+        wrap.innerHTML = tempLangs.map((l, idx) => '<div style="display:flex;justify-content:space-between;padding:4px 0;font-size:0.78rem;border-bottom:1px solid var(--border-soft);"><span>' + escapeHtml(l.name) + ' · <strong class="mono">' + escapeHtml(l.level) + '</strong></span><button type="button" data-rm="' + idx + '" style="background:none;border:none;color:var(--rose);cursor:pointer;font-size:0.76rem;">Remover</button></div>').join("");
+        wrap.querySelectorAll("[data-rm]").forEach((b) => {
+          b.addEventListener("click", () => { tempLangs.splice(Number(b.dataset.rm), 1); renderTempLangs(); });
+        });
+      }
+
+      renderTempLangs();
+      box.querySelector("#f-close").addEventListener("click", closeModal);
+      box.querySelector("#f-add-lang").addEventListener("click", () => {
+        const name = box.querySelector("#f-lang-name").value;
+        const level = box.querySelector("#f-lang-lvl").value;
+        tempLangs = tempLangs.filter((l) => l.name !== name);
+        tempLangs.push({ name, level });
+        renderTempLangs();
+      });
+
+      box.querySelector("#slot-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = box.querySelector("#f-name").value.trim();
+        if (!name) return;
+        const score = Math.min(10, Math.max(0, Number(box.querySelector("#f-score").value) || 0));
+        const role = box.querySelector("#f-role").value;
+        const newMember = {
+          slot: slotNum,
+          id: "custom-" + slotNum + "-" + Date.now(),
+          name,
+          ageRange: box.querySelector("#f-age").value,
+          experience: box.querySelector("#f-exp").value,
+          role,
+          techLevel: score >= 7 ? "Avançado" : score >= 5 ? "Intermediário" : "Iniciante",
+          score,
+          commitment: box.querySelector("#f-commit").value,
+          commitmentDetail: box.querySelector("#f-detail").value.trim() || "A definir",
+          languages: tempLangs.length ? tempLangs : [{ name: "HTML & CSS", level: "Básico" }],
+          quote: box.querySelector("#f-quote").value.trim() || name.split(" ")[0] + ", bem-vindo ao time na frente de " + role + ".",
+          isCustom: true
+        };
+        customMembers = customMembers.filter((m) => m.slot !== slotNum);
+        customMembers.push(newMember);
+        saveCustom();
+        closeModal();
+        renderAll();
+      });
+
+      document.getElementById("modal-backdrop").classList.remove("hidden");
+    }
+
+    document.getElementById("btn-brand").addEventListener("click", () => switchTab("roster"));
+    document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+    document.querySelectorAll("#role-filters .filter-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        roleFilter = b.dataset.role;
+        document.querySelectorAll("#role-filters .filter-btn").forEach((x) => x.classList.toggle("active", x === b));
+        renderAll();
+      });
+    });
+    document.getElementById("search-input").addEventListener("input", renderAll);
+    document.getElementById("btn-reset-defaults").addEventListener("click", () => {
+      customMembers = [];
+      saveCustom();
+      renderAll();
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
