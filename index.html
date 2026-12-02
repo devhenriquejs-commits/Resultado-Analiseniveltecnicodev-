@@ -249,7 +249,7 @@
     .filter-btn:hover { background: var(--border-soft); color: var(--ink); }
     .filter-btn.active { background: var(--ink); color: #fff; }
 
-    input[type="text"], input[type="number"], select {
+    input[type="text"], input[type="number"], input[type="tel"], select {
       min-height: 40px;
       border-radius: 10px;
       border: 1px solid var(--border);
@@ -317,6 +317,12 @@
       color: var(--teal);
     }
 
+    .member-phone {
+      margin-top: 4px;
+      font-size: 0.76rem;
+      color: var(--muted-light);
+    }
+
     .member-metrics {
       margin-top: 16px;
       padding: 14px 0;
@@ -370,16 +376,17 @@
       font-weight: 600;
       color: #334155;
       cursor: pointer;
+      white-space: nowrap;
     }
     .btn-link:hover { color: var(--teal); }
 
-    .btn-wa {
+    .btn-contact {
       min-height: 34px;
       padding: 6px 12px;
       border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: #334155;
+      border: 1px solid #a7f3d0;
+      background: #ecfdf5;
+      color: #065f46;
       font-family: inherit;
       font-size: 0.76rem;
       font-weight: 600;
@@ -387,8 +394,9 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      white-space: nowrap;
     }
-    .btn-wa:hover { border-color: #6ee7b7; background: #ecfdf5; color: #065f46; }
+    .btn-contact:hover { border-color: #6ee7b7; background: #d1fae5; }
 
     /* Empty Slots */
     .empty-section {
@@ -419,6 +427,10 @@
       font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .btn-slot:hover { border-color: var(--teal); color: var(--teal); }
@@ -531,38 +543,38 @@
   </header>
 
   <main>
-    <!-- ABA 1: ELENCO AVALIADO + 6 VAGAS RESTANTES -->
+    <!-- ABA 1: ELENCO AVALIADO + VAGAS RESTANTES -->
     <section id="tab-roster">
       <div class="panel">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;">
           <div>
             <p class="kicker">Time de Programadores · Diagnóstico Consolidado</p>
             <h1>Resultado de Nível Técnico do Nosso Time</h1>
-            <p class="lead">Visão completa dos integrantes já avaliados, pontuação técnica, comprometimento semanal, domínio por linguagem e vagas restantes para completar a equipe de 12 membros.</p>
+            <p class="lead">Visão completa dos integrantes já avaliados, pontuação técnica, comprometimento semanal, contato direto, domínio por linguagem e vagas restantes para completar a equipe de 12 membros.</p>
           </div>
-          <button type="button" id="btn-reset-defaults" class="btn-slot hidden" style="margin-top:0;">Restaurar lista original (6 membros)</button>
+          <button type="button" id="btn-reset-defaults" class="btn-slot hidden" style="margin-top:0;">Restaurar lista original (11 membros)</button>
         </div>
 
         <div class="kpi-grid">
           <div>
             <div class="kpi-label">Membros Avaliados</div>
-            <div class="kpi-value mono" id="kpi-count">06 / 12</div>
-            <div class="kpi-sub kpi-alert" id="kpi-remaining">6 MEMBROS RESTANTE</div>
+            <div class="kpi-value mono" id="kpi-count">11 / 12</div>
+            <div class="kpi-sub kpi-alert" id="kpi-remaining">1 MEMBRO RESTANTE</div>
           </div>
           <div class="kpi-divider">
             <div class="kpi-label">Média Técnica Geral</div>
-            <div class="kpi-value mono" id="kpi-avg">8.2 / 10</div>
-            <div class="kpi-sub" id="kpi-tiers">4 Avançados · 2 Intermediários</div>
+            <div class="kpi-value mono" id="kpi-avg">7.6 / 10</div>
+            <div class="kpi-sub" id="kpi-tiers">8 Avançados · 2 Intermediários · 1 Iniciante</div>
           </div>
           <div class="kpi-divider">
             <div class="kpi-label">Comprometimento</div>
-            <div class="kpi-value mono" id="kpi-commit">2 de 6 Alto</div>
-            <div class="kpi-sub">Dedicação de 2h a 10h por semana</div>
+            <div class="kpi-value mono" id="kpi-commit">4 de 11 Alto</div>
+            <div class="kpi-sub" id="kpi-commit-sub">4 Alto · 5 Médio · 2 Baixo</div>
           </div>
           <div class="kpi-divider">
             <div class="kpi-label">Foco do Elenco Atual</div>
-            <div class="kpi-value" style="font-size:1.25rem;">Full-Stack &amp; Front-End</div>
-            <div class="kpi-sub">4 funções ativas · React, JS e Node.js em alta</div>
+            <div class="kpi-value" id="kpi-focus" style="font-size:1.25rem;">Full-Stack &amp; Back-End</div>
+            <div class="kpi-sub" id="kpi-focus-sub">4 funções ativas · JS, HTML &amp; CSS e React em alta</div>
           </div>
         </div>
       </div>
@@ -581,9 +593,9 @@
       <div id="cards-grid" class="cards-grid"></div>
 
       <div id="empty-section" class="empty-section">
-        <p class="mono" style="font-size:0.78rem;font-weight:600;color:var(--amber);" id="empty-obs">OBSERVAÇÃO · 6 MEMBROS RESTANTE</p>
-        <h2 style="margin-top:4px;font-size:1.5rem;color:var(--ink);" id="empty-title">Vagas em Aberto no Time (6 de 12)</h2>
-        <p style="margin-top:4px;font-size:0.88rem;color:var(--muted);">Espaços reservados para os próximos integrantes realizarem o teste técnico. Clique em qualquer vaga para preencher manualmente.</p>
+        <p class="mono" style="font-size:0.78rem;font-weight:600;color:var(--amber);" id="empty-obs">OBSERVAÇÃO · 1 MEMBRO RESTANTE</p>
+        <h2 style="margin-top:4px;font-size:1.5rem;color:var(--ink);" id="empty-title">Vagas em Aberto no Time (1 de 12)</h2>
+        <p style="margin-top:4px;font-size:0.88rem;color:var(--muted);">Espaço reservado para o próximo integrante realizar o teste técnico. Clique na vaga para preencher manualmente.</p>
         <div id="empty-grid" class="cards-grid"></div>
       </div>
     </section>
@@ -621,7 +633,7 @@
       </div>
 
       <div class="panel" style="margin-top:24px;">
-        <div class="mono" style="font-size:0.76rem;font-weight:600;color:var(--amber);" id="gaps-obs">PLANEJAMENTO · 6 MEMBROS RESTANTE</div>
+        <div class="mono" style="font-size:0.76rem;font-weight:600;color:var(--amber);" id="gaps-obs">PLANEJAMENTO · 1 MEMBRO RESTANTE</div>
         <h2 style="margin-top:4px;font-size:1.3rem;">Lacunas sugeridas para as vagas em aberto</h2>
         <p style="margin-top:4px;font-size:0.86rem;color:var(--muted);">Áreas que ainda não possuem integrantes dedicados no time atual.</p>
         <div class="kpi-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));">
@@ -638,7 +650,7 @@
           <div class="kpi-divider">
             <div class="mono" style="font-size:0.76rem;font-weight:600;color:var(--teal);">03 · Back-End &amp; Dados</div>
             <div style="margin-top:4px;font-size:0.9rem;font-weight:700;">Reforço em Node.js, SQL e APIs</div>
-            <p style="margin-top:4px;font-size:0.78rem;color:var(--muted);line-height:1.5;">Apenas 2 membros declararam Node.js até agora; novos devs Back-End ampliam entregas com sistemas.</p>
+            <p id="node-gap-desc" style="margin-top:4px;font-size:0.78rem;color:var(--muted);line-height:1.5;">5 membros declararam Node.js até agora; banco de dados SQL e APIs avançadas ampliam entregas com sistemas.</p>
           </div>
         </div>
       </div>
@@ -648,7 +660,7 @@
   <footer>
     <div class="footer-inner">
       <strong style="color:var(--ink);">TIME DE PROGRAMADORES</strong>
-      <span class="mono" id="footer-status">6 avaliados · 6 MEMBROS RESTANTE (total de 12 vagas)</span>
+      <span class="mono" id="footer-status">11 avaliados · 1 MEMBRO RESTANTE (total de 12 vagas)</span>
     </div>
   </footer>
 
@@ -659,7 +671,7 @@
 
   <script>
     const TOTAL_SLOTS = 12;
-    const STORAGE_KEY = "time_programadores_custom_v1";
+    const STORAGE_KEY = "time_programadores_custom_v2";
     const SKILL_WEIGHT = { "Básico": 1, "Intermediário": 2, "Avançado": 3, "Especialista": 4 };
     const CORE_LANGS = ["HTML & CSS", "JavaScript", "React", "Node.js", "TypeScript", "Java"];
 
@@ -674,6 +686,7 @@
         score: 10,
         commitment: "Alto",
         commitmentDetail: "De 5h a 10h · Sim, com certeza",
+        phone: "11941160749",
         languages: [
           { name: "HTML & CSS", level: "Especialista" },
           { name: "React", level: "Especialista" },
@@ -691,6 +704,7 @@
         score: 10,
         commitment: "Alto",
         commitmentDetail: "De 5h a 10h · Sim, com certeza",
+        phone: "11919268433",
         languages: [
           { name: "JavaScript", level: "Especialista" },
           { name: "React", level: "Especialista" },
@@ -710,6 +724,7 @@
         score: 6,
         commitment: "Baixo",
         commitmentDetail: "De 2h a 5h · Prefiro ajudar em outra coisa",
+        phone: "8895587526",
         languages: [
           { name: "HTML & CSS", level: "Intermediário" },
           { name: "JavaScript", level: "Básico" }
@@ -726,6 +741,7 @@
         score: 6,
         commitment: "Médio",
         commitmentDetail: "De 2h a 5h · Sim, se for simples",
+        phone: "7791959031",
         languages: [
           { name: "HTML & CSS", level: "Básico" },
           { name: "JavaScript", level: "Básico" }
@@ -742,6 +758,7 @@
         score: 7,
         commitment: "Baixo",
         commitmentDetail: "Menos de 2h · Sim, se for simples",
+        phone: "9691472949",
         languages: [
           { name: "HTML & CSS", level: "Avançado" },
           { name: "JavaScript", level: "Básico" },
@@ -760,6 +777,7 @@
         score: 10,
         commitment: "Médio",
         commitmentDetail: "De 2h a 5h · Sim, com certeza",
+        phone: "85921658741",
         languages: [
           { name: "HTML & CSS", level: "Intermediário" },
           { name: "JavaScript", level: "Intermediário" },
@@ -768,6 +786,100 @@
           { name: "React", level: "Básico" }
         ],
         quote: "Felipe, com 6 meses a 1 ano de prática e domínio visual e de sistemas, você tem o perfil Full-Stack ideal para liderar entregas completas."
+      },
+      {
+        slot: 7, id: "evellyn-araujo",
+        name: "Evellyn Araujo",
+        ageRange: "18 a 24 anos",
+        experience: "6 meses a 1 ano",
+        role: "Desenvolvimento Back-End / Sistemas",
+        techLevel: "Avançado",
+        score: 8,
+        commitment: "Alto",
+        commitmentDetail: "De 5h a 10h · Sim, com certeza",
+        phone: "9499694135",
+        languages: [
+          { name: "HTML & CSS", level: "Intermediário" },
+          { name: "JavaScript", level: "Intermediário" }
+        ],
+        quote: "Evellyn, você é o pilar técnico do time para estruturar sistemas e agendamentos"
+      },
+      {
+        slot: 8, id: "adalberto-junior",
+        name: "Adalberto Júnior",
+        ageRange: "35 a 44 anos",
+        experience: "6 meses a 1 ano",
+        role: "Desenvolvimento Full-Stack",
+        techLevel: "Avançado",
+        score: 8,
+        commitment: "Médio",
+        commitmentDetail: "De 2h a 5h · Sim, com certeza",
+        phone: "35988642499",
+        languages: [
+          { name: "HTML & CSS", level: "Avançado" },
+          { name: "JavaScript", level: "Avançado" },
+          { name: "TypeScript", level: "Avançado" },
+          { name: "React", level: "Intermediário" },
+          { name: "Node.js", level: "Intermediário" }
+        ],
+        quote: "Adalberto, com 6 meses a 1 ano de prática e domínio visual e de sistemas, você tem o perfil Full-Stack ideal para liderar entregas completas."
+      },
+      {
+        slot: 9, id: "pablicio",
+        name: "Pablicio",
+        ageRange: "18 a 24 anos",
+        experience: "1 a 3 anos",
+        role: "Desenvolvimento Back-End / Sistemas",
+        techLevel: "Avançado",
+        score: 9,
+        commitment: "Médio",
+        commitmentDetail: "De 2h a 5h · Sim, se for simples",
+        phone: "8896942635",
+        languages: [
+          { name: "HTML & CSS", level: "Avançado" },
+          { name: "JavaScript", level: "Avançado" },
+          { name: "TypeScript", level: "Intermediário" },
+          { name: "React", level: "Básico" },
+          { name: "Node.js", level: "Básico" }
+        ],
+        quote: "Pablicio, você é o pilar técnico do time para estruturar sistemas e agendamentos."
+      },
+      {
+        slot: 10, id: "elias-lindolpho-dos-santos-junior",
+        name: "ELIAS LINDOLPHO DOS SANTOS JUNIOR",
+        ageRange: "35 a 44 anos",
+        experience: "Nenhuma experiência ainda",
+        role: "Captação / Vendas",
+        techLevel: "Iniciante",
+        score: 0,
+        commitment: "Médio",
+        commitmentDetail: "De 2h a 5h · Sim, se for simples",
+        phone: "21982821961",
+        languages: [
+          { name: "HTML & CSS", level: "Básico" },
+          { name: "JavaScript", level: "Básico" }
+        ],
+        quote: "ELIAS, com nossos vídeos prontos em mãos, mostrar para os comércios vai ser muito mais fácil."
+      },
+      {
+        slot: 11, id: "ellen",
+        name: "Ellen",
+        ageRange: "25 a 34 anos",
+        experience: "6 meses a 1 ano",
+        role: "Desenvolvimento Full-Stack",
+        techLevel: "Avançado",
+        score: 10,
+        commitment: "Alto",
+        commitmentDetail: "Mais de 10h · Sim, com certeza",
+        phone: "74981119595",
+        languages: [
+          { name: "HTML & CSS", level: "Especialista" },
+          { name: "JavaScript", level: "Avançado" },
+          { name: "Node.js", level: "Avançado" },
+          { name: "TypeScript", level: "Intermediário" },
+          { name: "React", level: "Intermediário" }
+        ],
+        quote: "Ellen, com 6 meses a 1 ano de prática e domínio visual e de sistemas, você tem o perfil Full-Stack ideal para liderar entregas completas."
       }
     ];
 
@@ -788,11 +900,35 @@
     }
 
     function getAllMembers() {
-      return [...INITIAL_MEMBERS, ...customMembers].sort((a, b) => a.slot - b.slot);
+      const initialSlots = new Set(INITIAL_MEMBERS.map((m) => m.slot));
+      const filteredCustom = customMembers.filter((m) => !initialSlots.has(m.slot));
+      return [...INITIAL_MEMBERS, ...filteredCustom].sort((a, b) => a.slot - b.slot);
     }
 
     function escapeHtml(s) {
       return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function formatRemaining(rem) {
+      return rem === 1 ? "1 MEMBRO RESTANTE" : rem + " MEMBROS RESTANTE";
+    }
+
+    function cleanDigits(phone) {
+      return String(phone || "").replace(/\D/g, "");
+    }
+
+    function formatPhone(phone) {
+      const d = cleanDigits(phone);
+      if (d.length === 11) return "(" + d.slice(0, 2) + ") " + d.slice(2, 7) + "-" + d.slice(7);
+      if (d.length === 10) return "(" + d.slice(0, 2) + ") " + d.slice(2, 6) + "-" + d.slice(6);
+      return phone || "";
+    }
+
+    function contactWaUrl(phone) {
+      const d = cleanDigits(phone);
+      if (!d) return "#";
+      const target = d.startsWith("55") ? d : "55" + d;
+      return "https://wa.me/" + target;
     }
 
     function memberWaUrl(m) {
@@ -804,22 +940,25 @@
         "Cargo indicado: *" + m.role + "*",
         "Nível técnico: " + m.techLevel + " (Nota " + m.score + "/10)",
         "Comprometimento: " + m.commitment + " (" + m.commitmentDetail + ")",
+        ...(m.phone ? ["Contato: " + formatPhone(m.phone)] : []),
         "",
         "Linguagens avaliadas:",
         ...m.languages.map((l) => "- " + l.name + ": " + l.level),
         "",
         m.quote
       ].join("\n");
-      return "https://wa.me/?text=" + encodeURIComponent(text);
+      const d = cleanDigits(m.phone);
+      const target = d ? (d.startsWith("55") ? d : "55" + d) : "";
+      return "https://wa.me/" + target + "?text=" + encodeURIComponent(text);
     }
 
     function fullTeamWaUrl(members) {
       const rem = Math.max(0, TOTAL_SLOTS - members.length);
       const lines = [
         "*RESULTADO DE NÍVEL TÉCNICO - TIME DE PROGRAMADORES*",
-        "Avaliados: " + members.length + " de " + TOTAL_SLOTS + " (" + rem + " MEMBROS RESTANTE)",
+        "Avaliados: " + members.length + " de " + TOTAL_SLOTS + " (" + formatRemaining(rem) + ")",
         "",
-        ...members.map((m) => m.slot + ". *" + m.name + "* — " + m.role + " | Nota " + m.score + "/10 (" + m.techLevel + ") | Comp.: " + m.commitment)
+        ...members.map((m) => m.slot + ". *" + m.name + "* — " + m.role + " | Nota " + m.score + "/10 (" + m.techLevel + ") | Comp.: " + m.commitment + (m.phone ? " | Tel: " + formatPhone(m.phone) : ""))
       ];
       return "https://wa.me/?text=" + encodeURIComponent(lines.join("\n"));
     }
@@ -835,20 +974,42 @@
     function renderAll() {
       const members = getAllMembers();
       const remaining = Math.max(0, TOTAL_SLOTS - members.length);
+      const remText = formatRemaining(remaining);
 
       document.getElementById("header-export").href = fullTeamWaUrl(members);
-      document.getElementById("footer-status").textContent = members.length + " avaliados · " + remaining + " MEMBROS RESTANTE (total de " + TOTAL_SLOTS + " vagas)";
+      document.getElementById("footer-status").textContent = members.length + " avaliados · " + remText + " (total de " + TOTAL_SLOTS + " vagas)";
       document.getElementById("btn-reset-defaults").classList.toggle("hidden", customMembers.length === 0);
 
       // KPIs
       const avg = (members.reduce((s, m) => s + m.score, 0) / members.length).toFixed(1);
       const adv = members.filter((m) => m.techLevel === "Avançado").length;
+      const interm = members.filter((m) => m.techLevel === "Intermediário").length;
+      const init = members.filter((m) => m.techLevel === "Iniciante").length;
+      const tierParts = [];
+      if (adv > 0) tierParts.push(adv + " Avançado" + (adv > 1 ? "s" : ""));
+      if (interm > 0) tierParts.push(interm + " Intermediário" + (interm > 1 ? "s" : ""));
+      if (init > 0) tierParts.push(init + " Iniciante" + (init > 1 ? "s" : ""));
+
       const high = members.filter((m) => m.commitment === "Alto").length;
+      const med = members.filter((m) => m.commitment === "Médio").length;
+      const low = members.filter((m) => m.commitment === "Baixo").length;
+
+      const roleCounts = new Map();
+      members.forEach((m) => {
+        const shortRole = m.role.replace("Desenvolvimento ", "").replace(" / Sistemas", "");
+        roleCounts.set(shortRole, (roleCounts.get(shortRole) || 0) + 1);
+      });
+      const topRoles = Array.from(roleCounts.entries()).sort((a, b) => b[1] - a[1]).slice(0, 2).map((x) => x[0]);
+      const activeRolesCount = new Set(members.map((m) => m.role)).size;
+
       document.getElementById("kpi-count").textContent = String(members.length).padStart(2, "0") + " / " + TOTAL_SLOTS;
-      document.getElementById("kpi-remaining").textContent = remaining + " MEMBROS RESTANTE";
+      document.getElementById("kpi-remaining").textContent = remaining > 0 ? remText : "Equipe completa (12/12)";
       document.getElementById("kpi-avg").textContent = avg + " / 10";
-      document.getElementById("kpi-tiers").textContent = adv + " Avançados · " + (members.length - adv) + " Intermediários";
+      document.getElementById("kpi-tiers").textContent = tierParts.join(" · ");
       document.getElementById("kpi-commit").textContent = high + " de " + members.length + " Alto";
+      document.getElementById("kpi-commit-sub").textContent = high + " Alto · " + med + " Médio · " + low + " Baixo";
+      document.getElementById("kpi-focus").textContent = topRoles.join(" & ");
+      document.getElementById("kpi-focus-sub").textContent = activeRolesCount + " funções ativas · JS, HTML & CSS e React em alta";
 
       if (activeTab === "roster") renderRoster(members, remaining);
       if (activeTab === "matrix") renderMatrix(members);
@@ -856,6 +1017,7 @@
     }
 
     function renderRoster(members, remaining) {
+      const remText = formatRemaining(remaining);
       const q = document.getElementById("search-input").value.trim().toLowerCase();
       const filtered = members.filter((m) => {
         const matchQ = !q || m.name.toLowerCase().includes(q) || m.role.toLowerCase().includes(q) || m.languages.some((l) => l.name.toLowerCase().includes(q));
@@ -881,11 +1043,16 @@
           );
         }).join("");
 
+        const phoneHtml = m.phone ? '<div class="member-phone mono">Contato: ' + escapeHtml(formatPhone(m.phone)) + '</div>' : '';
+        const contactHref = m.phone ? contactWaUrl(m.phone) : memberWaUrl(m);
+        const contactLabel = m.phone ? "Entrar em contato" : "WhatsApp";
+
         card.innerHTML =
           '<div>' +
             '<div class="meta-line"><span class="mono" style="font-weight:600;color:#334155;">#' + String(m.slot).padStart(2, "0") + '</span><span>·</span><span>' + escapeHtml(m.ageRange) + '</span><span>·</span><span>' + escapeHtml(m.experience) + '</span></div>' +
             '<h2 class="member-name">' + escapeHtml(m.name) + '</h2>' +
             '<div class="member-role">' + escapeHtml(m.role) + '</div>' +
+            phoneHtml +
             '<div class="member-metrics">' +
               '<div><div class="mini-label">Nível técnico</div><div class="mini-val">' + escapeHtml(m.techLevel) + ' <span class="mono" style="font-size:0.75rem;color:var(--muted-light);">(' + m.score + '/10)</span></div></div>' +
               '<div class="member-metric-right"><div class="mini-label">Comprometimento</div><div class="mini-val" style="color:' + commitColor + ';">' + escapeHtml(m.commitment) + '</div><div class="mini-sub">' + escapeHtml(m.commitmentDetail) + '</div></div>' +
@@ -895,7 +1062,7 @@
           '</div>' +
           '<div class="card-actions">' +
             '<button type="button" class="btn-link" data-view="' + escapeHtml(m.id) + '">Ver ficha completa</button>' +
-            '<a href="' + memberWaUrl(m) + '" target="_blank" rel="noopener noreferrer" class="btn-wa">WhatsApp</a>' +
+            '<a href="' + contactHref + '" target="_blank" rel="noopener noreferrer" class="btn-contact">' + contactLabel + '</a>' +
           '</div>';
 
         card.querySelector("[data-view]").addEventListener("click", () => openMemberModal(m));
@@ -909,7 +1076,7 @@
         emptySec.classList.add("hidden");
       } else {
         emptySec.classList.remove("hidden");
-        document.getElementById("empty-obs").textContent = "OBSERVAÇÃO · " + remaining + " MEMBROS RESTANTE";
+        document.getElementById("empty-obs").textContent = "OBSERVAÇÃO · " + remText;
         document.getElementById("empty-title").textContent = "Vagas em Aberto no Time (" + remaining + " de " + TOTAL_SLOTS + ")";
         const occupied = new Set(members.map((m) => m.slot));
         for (let s = 1; s <= TOTAL_SLOTS; s++) {
@@ -918,7 +1085,7 @@
           slotCard.className = "empty-card";
           slotCard.innerHTML =
             '<div>' +
-              '<div style="display:flex;justify-content:space-between;font-size:0.75rem;"><span class="mono" style="font-weight:600;color:var(--muted);">#' + String(s).padStart(2, "0") + ' · Vaga aberta</span><span class="mono" style="color:var(--amber);">' + remaining + ' MEMBROS RESTANTE</span></div>' +
+              '<div style="display:flex;justify-content:space-between;font-size:0.75rem;"><span class="mono" style="font-weight:600;color:var(--muted);">#' + String(s).padStart(2, "0") + ' · Vaga aberta</span><span class="mono" style="color:var(--amber);">' + remText + '</span></div>' +
               '<div style="margin-top:10px;font-family:Outfit,sans-serif;font-size:1.1rem;font-weight:600;color:#334155;">Espaço para Membro #' + String(s).padStart(2, "0") + '</div>' +
               '<p style="margin-top:4px;font-size:0.78rem;color:var(--muted-light);line-height:1.45;">Aguardando conclusão do Teste de Nível para definição de cargo, nota e linguagens.</p>' +
             '</div>' +
@@ -966,8 +1133,12 @@
     }
 
     function renderRoles(members, remaining) {
-      document.getElementById("roles-lead").innerHTML = "Como os " + members.length + " membros avaliados se distribuem hoje e onde os próximos <strong>" + remaining + " MEMBROS RESTANTE</strong> podem gerar mais impacto.";
-      document.getElementById("gaps-obs").textContent = "PLANEJAMENTO · " + remaining + " MEMBROS RESTANTE";
+      const remText = formatRemaining(remaining);
+      document.getElementById("roles-lead").innerHTML = "Como os " + members.length + " membros avaliados se distribuem hoje " + (remaining > 0 ? "e onde o próximo <strong>" + remText + "</strong> pode gerar mais impacto." : "com todas as 12 vagas preenchidas.");
+      document.getElementById("gaps-obs").textContent = "PLANEJAMENTO · " + (remaining > 0 ? remText : "QUADRO COMPLETO");
+
+      const nodeCount = members.filter((m) => m.languages.some((l) => l.name === "Node.js")).length;
+      document.getElementById("node-gap-desc").textContent = nodeCount + " membros declararam Node.js até agora; banco de dados SQL e APIs avançadas ampliam entregas com sistemas.";
 
       const groups = [
         { role: "Desenvolvimento Full-Stack", desc: "Construção completa de páginas, APIs, login e liderança técnica." },
@@ -976,9 +1147,12 @@
         { role: "Captação / Vendas", desc: "Prospecção de comércios locais e fechamento de clientes." }
       ];
 
+      const extraRoles = Array.from(new Set(members.map((m) => m.role))).filter((r) => !groups.some((g) => g.role === r)).map((role) => ({ role, desc: "Frente adicional adicionada ao quadro do time." }));
+      const allGroups = [...groups, ...extraRoles];
+
       const grid = document.getElementById("roles-grid");
       grid.innerHTML = "";
-      groups.forEach((g) => {
+      allGroups.forEach((g) => {
         const matched = members.filter((m) => m.role === g.role);
         const box = document.createElement("div");
         box.className = "role-box";
@@ -1010,9 +1184,12 @@
         return '<div style="margin-top:10px;"><div style="display:flex;justify-content:space-between;font-size:0.8rem;"><strong>' + escapeHtml(l.name) + '</strong><span class="mono">' + escapeHtml(l.level) + '</span></div><div class="bar-track" style="height:8px;"><div class="bar-fill" style="width:' + ((w / 4) * 100) + '%;background:var(--teal);"></div></div></div>';
       }).join("");
 
+      const phoneMeta = m.phone ? '<span>·</span><span class="mono" style="font-weight:600;color:#334155;">' + escapeHtml(formatPhone(m.phone)) + '</span>' : '';
+      const contactBtn = m.phone ? '<a href="' + contactWaUrl(m.phone) + '" target="_blank" rel="noopener noreferrer" class="btn-dark" style="background:var(--emerald);">Entrar em contato</a>' : '';
+
       box.innerHTML =
         '<div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid var(--border);padding-bottom:14px;">' +
-          '<div><div class="meta-line"><strong class="mono" style="color:var(--teal);">#' + String(m.slot).padStart(2, "0") + '</strong><span>·</span><span>' + escapeHtml(m.ageRange) + '</span><span>·</span><span>' + escapeHtml(m.experience) + '</span></div><h2 style="margin-top:4px;font-size:1.5rem;">' + escapeHtml(m.name) + '</h2><div style="font-size:0.9rem;font-weight:600;color:var(--teal);">' + escapeHtml(m.role) + '</div></div>' +
+          '<div><div class="meta-line"><strong class="mono" style="color:var(--teal);">#' + String(m.slot).padStart(2, "0") + '</strong><span>·</span><span>' + escapeHtml(m.ageRange) + '</span><span>·</span><span>' + escapeHtml(m.experience) + '</span>' + phoneMeta + '</div><h2 style="margin-top:4px;font-size:1.5rem;">' + escapeHtml(m.name) + '</h2><div style="font-size:0.9rem;font-weight:600;color:var(--teal);">' + escapeHtml(m.role) + '</div></div>' +
           '<button type="button" id="m-close" class="btn-slot" style="margin-top:0;">Fechar</button>' +
         '</div>' +
         '<div class="member-metrics" style="padding:16px 0;">' +
@@ -1022,7 +1199,10 @@
         '<div style="padding:14px 0;border-bottom:1px solid var(--border-soft);"><strong style="font-size:0.86rem;">Linguagens avaliadas</strong>' + langs + '</div>' +
         '<p style="margin-top:14px;font-size:0.95rem;line-height:1.55;color:#1e293b;">“' + escapeHtml(m.quote) + '”</p>' +
         '<div style="margin-top:20px;padding-top:14px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;">' +
-          '<a href="' + memberWaUrl(m) + '" target="_blank" rel="noopener noreferrer" class="btn-dark" style="background:var(--emerald);">Compartilhar no WhatsApp</a>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:10px;">' +
+            contactBtn +
+            '<a href="' + memberWaUrl(m) + '" target="_blank" rel="noopener noreferrer" class="btn-slot" style="margin-top:0;">Enviar resultado</a>' +
+          '</div>' +
           (m.isCustom ? '<button type="button" id="m-delete" class="btn-slot" style="margin-top:0;color:var(--rose);border-color:#fecdd3;">Remover vaga preenchida</button>' : '') +
         '</div>';
 
@@ -1055,7 +1235,10 @@
             '<div><label class="field-label">Nota técnica (0 a 10)</label><input id="f-score" type="number" min="0" max="10" value="7" style="width:100%;" /></div>' +
             '<div><label class="field-label">Comprometimento</label><select id="f-commit" style="width:100%;"><option>Alto</option><option selected>Médio</option><option>Baixo</option></select></div>' +
           '</div>' +
-          '<div style="margin-top:12px;"><label class="field-label">Disponibilidade semanal</label><input id="f-detail" type="text" value="De 5h a 10h · Sim, com certeza" style="width:100%;" /></div>' +
+          '<div class="form-grid" style="margin-top:12px;">' +
+            '<div><label class="field-label">Disponibilidade semanal</label><input id="f-detail" type="text" value="De 5h a 10h · Sim, com certeza" style="width:100%;" /></div>' +
+            '<div><label class="field-label">Telefone / WhatsApp</label><input id="f-phone" type="tel" placeholder="Ex: 11999999999" style="width:100%;" /></div>' +
+          '</div>' +
           '<div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border-soft);">' +
             '<label class="field-label">Linguagens avaliadas</label>' +
             '<div style="display:flex;gap:8px;flex-wrap:wrap;"><select id="f-lang-name"><option>HTML & CSS</option><option>JavaScript</option><option>React</option><option>Node.js</option><option>TypeScript</option><option>Java</option><option>Python</option><option>SQL</option><option>PHP</option></select><select id="f-lang-lvl"><option>Básico</option><option>Intermediário</option><option>Avançado</option><option>Especialista</option></select><button type="button" id="f-add-lang" class="btn-slot" style="margin-top:0;">+ Incluir</button></div>' +
@@ -1089,6 +1272,7 @@
         if (!name) return;
         const score = Math.min(10, Math.max(0, Number(box.querySelector("#f-score").value) || 0));
         const role = box.querySelector("#f-role").value;
+        const phone = cleanDigits(box.querySelector("#f-phone").value);
         const newMember = {
           slot: slotNum,
           id: "custom-" + slotNum + "-" + Date.now(),
@@ -1100,6 +1284,7 @@
           score,
           commitment: box.querySelector("#f-commit").value,
           commitmentDetail: box.querySelector("#f-detail").value.trim() || "A definir",
+          ...(phone ? { phone } : {}),
           languages: tempLangs.length ? tempLangs : [{ name: "HTML & CSS", level: "Básico" }],
           quote: box.querySelector("#f-quote").value.trim() || name.split(" ")[0] + ", bem-vindo ao time na frente de " + role + ".",
           isCustom: true
@@ -1114,6 +1299,12 @@
       document.getElementById("modal-backdrop").classList.remove("hidden");
     }
 
+    document.getElementById("modal-backdrop").addEventListener("click", (e) => {
+      if (e.target.id === "modal-backdrop") closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
     document.getElementById("btn-brand").addEventListener("click", () => switchTab("roster"));
     document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
     document.querySelectorAll("#role-filters .filter-btn").forEach((b) => {
